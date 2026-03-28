@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Swimming - Python Version</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/css/style.css">
+  </head>
+  <body>
+    <div class="app-root">
+      <div class="navbar">
+        <div class="brand">Smart Swimming</div>
+        <div class="subtitle">AI Risk Monitoring Active</div>
+      </div>
+
+      <div id="map" class="leaflet-container"></div>
+      <div id="selected-country" class="selected-country hidden">
+        <span id="selected-country-name"></span>
+        <button id="clear-selection" class="clear-selection">Clear</button>
+      </div>
+
+      <div id="legend" class="legend">
+        <div class="title">Risk Legend</div>
+        <div class="row"><span class="swatch low"></span> Low</div>
+        <div class="row"><span class="swatch med"></span> Medium</div>
+        <div class="row"><span class="swatch high"></span> High</div>
+      </div>
+
+      <div id="last-updated" class="last-updated">Last update: —</div>
+
+      <div id="info-panel" class="info-panel hidden">
+        <button id="info-close" class="info-close">✕</button>
+        <h2 id="info-name"></h2>
+        <div id="info-explanation" class="muted"></div>
+        <div class="stats">
+          <div>Wind: <span id="info-wind"></span> m/s</div>
+          <div>Waves: <span id="info-waves"></span> m</div>
+          <div>Temp: <span id="info-temp"></span> °C</div>
+        </div>
+        <div class="mt-2">Safety: <div class="safety-bar"><div id="info-safety" class="safety-fill"></div></div><div id="info-safety-text" class="muted small"></div></div>
+      </div>
+      <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+      <script src="/static/js/map.js"></script>
+    </div>
+  </body>
+</html>

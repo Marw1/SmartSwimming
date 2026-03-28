@@ -1,0 +1,69 @@
+html, body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  margin: 0;
+  padding: 0;
+  background: #f7fafc;
+  color: #0f172a;
+}
+.site-header {
+  background: #0ea5a4;
+  color: white;
+  padding: 16px 20px;
+}
+.container { padding: 20px; }
+.beaches { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.beach-card { background: white; padding: 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(2,6,23,0.08); }
+.badge { padding: 4px 8px; border-radius: 999px; color: white; font-weight: 600; }
+.risk-low .badge { background: #10b981; }
+.risk-medium .badge { background: #f59e0b; }
+.risk-high .badge { background: #ef4444; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { transform: scale(1); opacity: 1 } 70% { transform: scale(1.2); opacity: 0 } 100% { opacity: 0 } }
+
+/* App layout */
+.app-root { height: 100vh; display: block; position: relative; }
+.navbar { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 1000; background: rgba(255,255,255,0.8); backdrop-filter: blur(6px); padding: 10px 16px; border-radius: 10px; box-shadow: 0 6px 20px rgba(2,6,23,0.08); display:flex; gap:12px; align-items:center; }
+.navbar .brand { font-weight:700; color:#075985; }
+.navbar .subtitle { font-size:12px; color:#0ea5a4; }
+
+/* Leaflet container */
+.leaflet-container { height: 100vh; width: 100vw; z-index: 0; }
+
+/* Legend */
+.legend { position: absolute; left: 12px; bottom: 12px; z-index: 1000; background: rgba(255,255,255,0.9); padding: 10px; border-radius: 8px; box-shadow: 0 6px 16px rgba(2,6,23,0.06); }
+.legend .swatch { display:inline-block; width:14px; height:14px; margin-right:8px; vertical-align:middle; }
+.legend .swatch.low { background:#10b981 }
+.legend .swatch.med { background:#f59e0b }
+.legend .swatch.high { background:#ef4444 }
+
+/* Info panel */
+.info-panel { position: fixed; right: 18px; top: 90px; width: 320px; background: rgba(255,255,255,0.9); backdrop-filter: blur(6px); padding: 12px; border-radius: 10px; box-shadow: 0 8px 28px rgba(2,6,23,0.12); z-index: 1200; }
+.info-panel.hidden { display:none }
+.info-close { position:absolute; right:8px; top:8px; background:none; border:none; font-size:16px }
+.muted { color: #475569 }
+.small { font-size:12px }
+.stats { display:flex; gap:8px; justify-content:space-between; margin-top:8px }
+.safety-bar { width:100%; height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-top:6px }
+.safety-fill { height:100%; background:#0284c7; width:0 }
+
+/* Last-updated box */
+.last-updated { position: absolute; right: 12px; top: 12px; z-index: 1300; background: rgba(255,255,255,0.85); padding: 8px 10px; border-radius: 8px; font-size: 12px; color: #0f172a; box-shadow: 0 6px 16px rgba(2,6,23,0.08); }
+
+/* Country list panel */
+.country-list { position: absolute; left: 12px; top: 12px; z-index: 1300; display:flex; gap:8px; flex-wrap:wrap; max-width: 48vw; }
+.country-button { background: rgba(255,255,255,0.9); border: 1px solid #e6eef6; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; color: #0f172a; box-shadow: 0 6px 16px rgba(2,6,23,0.06); }
+.country-button.active { background: #0ea5a4; color: white; border-color: #0ca89a; }
+.country-button.small { padding:4px 8px; font-size:12px }
+
+/* Selected country display */
+.selected-country { position: absolute; left: 12px; top: 64px; z-index: 1400; display:flex; gap:8px; align-items:center; background: rgba(255,255,255,0.95); padding:6px 10px; border-radius:8px; box-shadow: 0 8px 20px rgba(2,6,23,0.08); }
+.selected-country.hidden { display:none }
+.selected-country .clear-selection { background: transparent; border: 1px solid #e6eef6; padding:4px 8px; border-radius:6px; cursor:pointer }
+.selected-country .clear-selection:hover { background:#fee2e2; }
+
+/* popup risk badge */
+.popup-badge { display:inline-block; padding:2px 8px; border-radius:999px; color: white; font-weight:600; margin-right:6px; }
+.badge-low { background: #10b981 }
+.badge-med { background: #f59e0b }
+.badge-high { background: #ef4444 }
+.popup-safety { width:120px; height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden; display:inline-block; vertical-align:middle }
+.popup-safety-fill { height:100%; background:#0284c7; width:0 }
